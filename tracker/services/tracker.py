@@ -176,6 +176,7 @@ def track_one(app: TrackedApp) -> None:
     else:
         log.info("[%s] no change", app.alias or app.appid)
 
+    log.info("Tracking app, %s: %s", app.appid, app.alias or app.cached_name)
     if app.track_news or app.track_updates:
         try:
             items = fetch_app_news(app.appid, count=20)

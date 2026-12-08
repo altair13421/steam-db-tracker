@@ -76,7 +76,7 @@ class _EventCapsuleParser(HTMLParser):
                 log.warning("Steam returned invalid capsule metadata for %r", title)
                 continue
 
-            filenames = details.get("localized_capsule_image") or []
+            filenames = details if isinstance(details, list) else details.get("localized_capsule_image") or []
             if isinstance(filenames, str):
                 filenames = [filenames]
             filename = next(
